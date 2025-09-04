@@ -12,7 +12,7 @@ import io
 
 
 SCOPES = ['https://www.googleapis.com/auth/drive']
-SERVICE_ACCOUNT_FILE = "massive-glyph-323908-5809907c52ef.json"
+SERVICE_ACCOUNT_FILE = "/home/ndaya/ecommerce-analytics/valued-decker-438209-r9-f42271256802.json"
 DATA_DIR = "data"
 RAW_DATA_DIR = os.path.join(DATA_DIR, "raw_data")
 
@@ -26,14 +26,19 @@ def connect_to_drive():
 
 def extract_clients(date: datetime, service = connect_to_drive()):
     FOLDER = "clients"
-    folder_exist = True if len(service.files().list(
-    q=f"name='{FOLDER}' and mimeType='application/vnd.google-apps.folder'",
-    spaces='drive',
-    fields='files(id, name)'
-    ).execute().get('files', [])) > 0 else False
-    if not folder_exist:
-        raise FileExistsError("Data folder not exists")
-    
+    folder_id = "1v9vMoyv7FZvM3yq4uAGlFc0w33qKSOgP"
+
+    try:
+        folder = service.files().get(
+            fileId=folder_id,
+            fields="id, name, mimeType",
+            supportsAllDrives=True
+        ).execute()
+        if folder["mimeType"] != "application/vnd.google-apps.folder":
+            raise FileNotFoundError("Le fichier n'est pas un dossier")
+    except Exception as e:
+        raise FileNotFoundError("Dossier clients introuvable ou inaccessible") from e
+
     filename = f"clients_{date.strftime('%Y-%m-%d')}.csv"
 
     print(filename)
@@ -64,11 +69,15 @@ def extract_clients(date: datetime, service = connect_to_drive()):
 def extract_products(date: datetime, service = connect_to_drive()):
     filename = f"products.csv"
     print(filename)
+    # about = service.about().get(fields="user").execute()
+    # print("📌 Compte Google utilisé :", about)
+    folder_id = "1v9vMoyv7FZvM3yq4uAGlFc0w33qKSOgP"
     products_files = service.files().list(
-    q=f"name='{filename}' and mimeType!='application/vnd.google-apps.folder'",
-    spaces='drive',
-    fields='files(id, name)'
+        q=f"'{folder_id}' in parents and name='products.csv'",
+        spaces='drive',
+        fields='files(id, name)'
     ).execute().get('files', [])
+    print(products_files)
     if not products_files:
         print(f"Aucun fichier trouvé avec le nom {filename}.")
     file_id = products_files[0]['id']
@@ -105,8 +114,7 @@ def extract_orders(date: datetime, db_path: str = "ecommerce_orders_may2024.db",
         local_path = os.path.join(f"{RAW_DATA_DIR}/orders/{date.year}/{date.month}", f"{date.day}.csv")
         df.to_csv(local_path, index=False)
 
-
-
 if __name__=="__main__":
-    extract_products(datetime.strptime("2024-05-10", "%Y-%m-%d"))
-    #extract_orders(datetime.strptime("2024-05-03", "%Y-%m-%d"))
+    extract_products(datetime.strptime("2024-05-7", "%Y-%m-%d"))
+    extract_orders(datetime.strptime("2024-05-7", "%Y-%m-%d"))
+    extract_clients(datetime.strptime("2024-05-7", "%Y-%m-%d"))
