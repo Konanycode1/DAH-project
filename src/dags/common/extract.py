@@ -12,7 +12,7 @@ import io
 
 
 SCOPES = ['https://www.googleapis.com/auth/drive']
-SERVICE_ACCOUNT_FILE = "/home/ndaya/ecommerce-analytics/valued-decker-438209-r9-f42271256802.json"
+SERVICE_ACCOUNT_FILE = "/home/ndaya/ecommerce-analytics/data-konany.json"
 DATA_DIR = "data"
 RAW_DATA_DIR = os.path.join(DATA_DIR, "raw_data")
 
