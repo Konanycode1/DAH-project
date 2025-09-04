@@ -6,6 +6,7 @@ import pandas as pd
 
 DATA_DIR = "data"
 CLEANED_DATA_DIR = os.path.join(DATA_DIR, "cleaned_data")
+ENRICHMENT_DATA_DIR = os.path.join(DATA_DIR, "enriched_data")
 
 # Chargement des données
 # Chargement des données
@@ -75,6 +76,13 @@ def total_spend_by_customer(df: pd.DataFrame, customer_id_column: str, total_col
         df = df.merge(spend_totals, on=customer_id_column, how='left')
     return df
 
+# Stock journalier = (stock initial – commandes)
+def daily_stock_level(df: pd.DataFrame, product_id_column: str, quantity_column: str, date_column: str, stock_column: str) -> pd.DataFrame:
+    if product_id_column in df.columns and quantity_column in df.columns and date_column in df.columns:
+        df = df.sort_values(by=[product_id_column, date_column])
+        df[stock_column] = df.groupby(product_id_column)[quantity_column].cumsum()
+    return df
+
 def enrichment_order(date: datetime):
 
     base_folder  = os.path.join(f"{CLEANED_DATA_DIR}","orders")
@@ -97,8 +105,24 @@ def enrichment_order(date: datetime):
     df_orders = calculate_totalprice_by_order(df_orders, "order_id", "total_price", "total_price_per_order")
     # calcul du total_price par order_id et year
     df_orders = calculate_total_price_order_by_year(df_orders, "order_id", "total_price", "year", "total_price_per_order_year")
-    
+    # calcul des ventes par year et month
+    df_orders = sales_by_year_month(df_orders, "order_date", "total_price", "year", "month", "sales_per_year_month")
+    # calcul du nombre de commandes par customer_id
+    df_orders = count_order_by_customer(df_orders, "customer_id", "order_id", "number_of_orders_per_customer")
+ 
+    # calcul du total dépensé par customer_id
+    df_orders = total_spend_by_customer(df_orders, "customer_id", "total_price", "total_spent_per_customer")
+
+    # calcul du stock journalier par product_id
+    df_orders = daily_stock_level(df_orders, "product_id", "quantity", "order_date", "daily_stock_level")
+
     print(df_orders.head())
+
+    # sauvegarde
+    os.makedirs(f"{ENRICHMENT_DATA_DIR}/orders/{date.year}/{date.month}", exist_ok=True)
+    enriched_file_path = os.path.join(f"{ENRICHMENT_DATA_DIR}/orders/{date.year}/{date.month}", f"{date.day}.csv")
+    df_orders.to_csv(enriched_file_path, index=False)
+    print(f"[INFO] Fichier enrichi sauvegardé avec succès : {enriched_file_path}")
 
 
 
