@@ -1,0 +1,18 @@
+{"timestamp":"2025-09-09T15:49:43.372767","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager"}
+{"timestamp":"2025-09-09T15:49:43.379508","level":"info","event":"Filling up the DagBag from /home/ndaya/ecommerce-analytics/src/dags/dags_definition/extract.py","logger":"airflow.models.dagbag.DagBag"}
+{"timestamp":"2025-09-09T15:49:51.267724","level":"info","event":"file_cache is only supported with oauth2client<4.0.0","logger":"googleapiclient.discovery_cache"}
+{"timestamp":"2025-09-09T15:49:51.345284","level":"info","event":"file_cache is only supported with oauth2client<4.0.0","logger":"googleapiclient.discovery_cache"}
+{"timestamp":"2025-09-09T15:49:51.486774Z","level":"info","event":"Extraction des produits...","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:51.487173Z","level":"info","event":"2024-05-02 00:00:00+00:00","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:51.487305Z","level":"info","event":"products.csv","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:53.114512Z","level":"info","event":"[{'id': '129AxWvvh_soR4nod2muMtmtIT2e_vUvi', 'name': 'products.csv'}]","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:53.114815Z","level":"info","event":"Fichier trouvé : products.csv (ID : 129AxWvvh_soR4nod2muMtmtIT2e_vUvi)","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:54.160257Z","level":"info","event":"Téléchargé 100%","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:54.160544Z","level":"info","event":"Fichier téléchargé et renommé dans : data/raw_data/products/2024/5/2.csv","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:54.264390Z","level":"info","event":"          date  product_id  stock product_name","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:54.264691Z","level":"info","event":"20  2024-05-02           1    164    Product_1","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:54.264802Z","level":"info","event":"21  2024-05-02           2    184    Product_2","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:54.264872Z","level":"info","event":"22  2024-05-02           3     12    Product_3","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:54.264938Z","level":"info","event":"23  2024-05-02           4    147    Product_4","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:54.264994Z","level":"info","event":"24  2024-05-02           5     60    Product_5","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T15:49:54.274106","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator"}
