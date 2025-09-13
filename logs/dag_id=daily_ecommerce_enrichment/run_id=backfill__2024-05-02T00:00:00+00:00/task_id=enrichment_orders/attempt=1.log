@@ -1,0 +1,16 @@
+{"timestamp":"2025-09-09T16:20:15.027916","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager"}
+{"timestamp":"2025-09-09T16:20:15.031249","level":"info","event":"Filling up the DagBag from /home/ndaya/ecommerce-analytics/src/dags/dags_definition/enrichment.py","logger":"airflow.models.dagbag.DagBag"}
+{"timestamp":"2025-09-09T16:20:16.368307Z","level":"info","event":"enrichment des commandes...","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.368508Z","level":"info","event":"2024-05-02 00:00:00+00:00","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.368570Z","level":"info","event":"data/cleaned_data/orders/2024/5/2.csv","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.433334Z","level":"info","event":"[INFO] Fichier chargé avec succès : data/cleaned_data/orders/2024/5/2.csv","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.620357Z","level":"info","event":"    order_id order_date  ...  total_spent_per_customer daily_stock_level","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.620685Z","level":"info","event":"2          3 2024-05-02  ...                    131.72                 4","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.620834Z","level":"info","event":"3          4 2024-05-02  ...                     48.85                 5","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.620891Z","level":"info","event":"9         10 2024-05-02  ...                     34.29                 8","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.620932Z","level":"info","event":"5          6 2024-05-02  ...                    381.45                 5","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.620970Z","level":"info","event":"10        11 2024-05-02  ...                    579.27                 4","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.621009Z","level":"info","event":"","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.621086Z","level":"info","event":"[5 rows x 17 columns]","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.629476Z","level":"info","event":"[INFO] Fichier enrichi sauvegardé avec succès : data/enriched_data/orders/2024/5/2.csv","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:20:16.630361","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator"}

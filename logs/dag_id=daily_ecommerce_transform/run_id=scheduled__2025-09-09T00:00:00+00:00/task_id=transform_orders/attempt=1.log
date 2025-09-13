@@ -1,0 +1,7 @@
+{"timestamp":"2025-09-09T16:09:41.318539","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager"}
+{"timestamp":"2025-09-09T16:09:41.322702","level":"info","event":"Filling up the DagBag from /home/ndaya/ecommerce-analytics/src/dags/dags_definition/transform.py","logger":"airflow.models.dagbag.DagBag"}
+{"timestamp":"2025-09-09T16:09:49.737428Z","level":"info","event":"transform des commandes...","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.737872Z","level":"info","event":"2025-09-09 00:00:00+00:00","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.738130Z","level":"info","event":"data/raw_data/orders/2025/9/9.csv","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.738246Z","level":"info","event":"[INFO] Le fichier pour la date 2025-09-09 n'est pas encore disponible : data/raw_data/orders/2025/9/9.csv","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.657843","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator"}

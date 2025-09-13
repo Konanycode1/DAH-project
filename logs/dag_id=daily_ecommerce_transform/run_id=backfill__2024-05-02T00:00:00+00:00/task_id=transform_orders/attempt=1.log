@@ -1,0 +1,29 @@
+{"timestamp":"2025-09-09T16:09:40.027845","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager"}
+{"timestamp":"2025-09-09T16:09:40.036193","level":"info","event":"Filling up the DagBag from /home/ndaya/ecommerce-analytics/src/dags/dags_definition/transform.py","logger":"airflow.models.dagbag.DagBag"}
+{"timestamp":"2025-09-09T16:09:48.861764Z","level":"info","event":"transform des commandes...","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:48.873305Z","level":"info","event":"2024-05-02 00:00:00+00:00","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:48.873760Z","level":"info","event":"data/raw_data/orders/2024/5/2.csv","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.154651Z","level":"info","event":"Données clients nettoyées :    order_id  order_date  customer_id  ... product_name  quantity  price","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.154968Z","level":"info","event":"0         1  2024-05-02           10  ...   product_15         3  69.73","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.155063Z","level":"info","event":"1         2  2024-05-02           23  ...   product_14         4  99.23","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.155141Z","level":"info","event":"2         3  2024-05-02            4  ...    product_1         4  32.93","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.155214Z","level":"info","event":"3         4  2024-05-02           18  ...    product_2         5   9.77","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.155308Z","level":"info","event":"4         5  2024-05-02            2  ...    product_6         3  33.61","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.155590Z","level":"info","event":"","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.155701Z","level":"info","event":"[5 rows x 8 columns]","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.156537Z","level":"info","event":"order_id : aucune valeur nulle","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.156811Z","level":"info","event":"order_date : aucune valeur nulle","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.156990Z","level":"info","event":"customer_id : aucune valeur nulle","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.157102Z","level":"info","event":"customer_name : aucune valeur nulle","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.157182Z","level":"info","event":"product_id : aucune valeur nulle","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.157309Z","level":"info","event":"product_name : aucune valeur nulle","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.157450Z","level":"info","event":"quantity : aucune valeur nulle","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.157702Z","level":"info","event":"price : aucune valeur nulle","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.159340Z","level":"info","event":"order_id : aucune valeur négative","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.159660Z","level":"info","event":"customer_id : aucune valeur négative","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.159823Z","level":"info","event":"product_id : aucune valeur négative","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.159907Z","level":"info","event":"quantity : aucune valeur négative","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.159980Z","level":"info","event":"price : aucune valeur négative","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.171958Z","level":"info","event":"✅ 0 doublon(s) supprimé(s) sur les colonnes ['order_id', 'order_date', 'product_id', 'customer_id']","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.198886Z","level":"info","event":"Données clients nettoyées enregistrées dans : data/cleaned_data/orders/2024/5/2.csv","chan":"stdout","logger":"task"}
+{"timestamp":"2025-09-09T16:09:49.202131","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator"}

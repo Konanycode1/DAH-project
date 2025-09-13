@@ -54,3 +54,5 @@ with DAG(
         python_callable=transform_products,
         op_kwargs={"date": "{{ data_interval_start }}"},
     )
+
+    [t1,t2,t3]
